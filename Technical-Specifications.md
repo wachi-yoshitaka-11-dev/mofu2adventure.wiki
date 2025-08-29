@@ -7,8 +7,9 @@ Detailed technical documentation for MofuMofu Adventure's architecture and imple
 ### Core Technology Stack
 - **Engine**: Three.js r150+ (WebGL 2.0)
 - **Language**: JavaScript ES6+ (Modules)
-- **Runtime**: Browser-based (Chrome, Firefox, Safari, Edge)
+- **Runtime**: Browser-based (Chrome, Firefox, Safari, Edge) + Electron Desktop
 - **Build System**: No build step required (direct ES6 modules)
+- **Desktop Framework**: Electron with Electron Forge
 - **Testing**: Playwright for end-to-end testing
 - **Code Quality**: ESLint + Prettier
 
@@ -340,5 +341,65 @@ class PerformanceMonitor {
 - **Network Requests**: HTTPS for external resources
 - **Privacy**: No tracking or data collection
 - **Permissions**: Minimal browser permission requirements
+
+## 🖥️ Electron Desktop Integration
+
+### Desktop Application Architecture
+```javascript
+// Main Process (Node.js)
+class ElectronMain {
+  constructor() {
+    this.mainWindow = null;
+    this.setupApplicationEvents();
+  }
+
+  createWindow() {
+    this.mainWindow = new BrowserWindow({
+      width: 1200,
+      height: 800,
+      webPreferences: {
+        nodeIntegration: false,
+        contextIsolation: true
+      }
+    });
+  }
+}
+```
+
+### Electron-specific Features
+- **Native Menus**: Desktop application menus and shortcuts
+- **Window Management**: Fullscreen, minimization, and window controls
+- **File System Access**: Enhanced save/load capabilities (future)
+- **System Integration**: Desktop notifications and system tray (future)
+
+### Build Configuration
+```json
+// Electron Forge Configuration
+{
+  "makers": [
+    "@electron-forge/maker-squirrel",  // Windows
+    "@electron-forge/maker-zip",       // Cross-platform
+    "@electron-forge/maker-deb",       // Linux (Debian)
+    "@electron-forge/maker-rpm"        // Linux (RedHat)
+  ],
+  "plugins": [
+    "@electron-forge/plugin-auto-unpack-natives",
+    "@electron-forge/plugin-fuses"
+  ]
+}
+```
+
+### Desktop Performance Considerations
+- **Memory Usage**: Higher baseline due to Chromium runtime
+- **Startup Time**: Additional Electron initialization overhead
+- **Bundle Size**: Larger distribution packages with Electron runtime
+- **Platform Optimization**: Native installers for each target platform
+
+### Cross-Platform Compatibility
+| Platform | Minimum Version | Package Format |
+|----------|----------------|----------------|
+| Windows | Windows 10 | `.exe` installer |
+| macOS | macOS 10.15 | `.dmg` disk image |
+| Linux | Ubuntu 18.04+ | `.deb`, `.rpm` packages |
 
 This technical specification provides the foundation for understanding and extending MofuMofu Adventure's architecture.

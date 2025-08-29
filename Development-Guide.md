@@ -237,17 +237,53 @@ console.log(game.assetLoader.loadedAssets); // Loaded assets
 
 ## 🚀 Deployment
 
-### Build Process
+### Web Deployment
 1. **Asset Optimization**: Compress models and textures
 2. **Code Minification**: Optimize JavaScript files
 3. **Testing**: Run full test suite
 4. **Browser Compatibility**: Test across target browsers
+
+### Electron Desktop Application
+
+#### Development
+```bash
+npm run electron
+```
+Runs the Electron app in development mode, allowing real-time testing of desktop-specific features.
+
+#### Building Distribution Packages
+```bash
+npm run package
+```
+Creates platform-specific distributable applications:
+- **Windows**: Executable application (`.exe`)
+- **macOS**: Application bundle (`.app`)
+- **Linux**: Executable binary
+
+#### Creating Installers
+```bash
+npm run make
+```
+Generates platform-specific installers and packages:
+- **Windows**: Windows Installer (`.exe`), Squirrel installer
+- **macOS**: Disk Image (`.dmg`)
+- **Linux**: Debian package (`.deb`), RPM package (`.rpm`)
+
+#### Build Configuration
+The Electron build process uses Electron Forge with the following makers:
+- `@electron-forge/maker-squirrel`: Windows installer
+- `@electron-forge/maker-zip`: Cross-platform zip archives
+- `@electron-forge/maker-deb`: Debian packages
+- `@electron-forge/maker-rpm`: RPM packages
+
+Generated packages are available in the `out/` directory after building.
 
 ### Production Considerations
 - **CDN Usage**: Host large assets on CDN
 - **Caching Strategy**: Implement proper cache headers
 - **Error Monitoring**: Set up error tracking
 - **Performance Monitoring**: Monitor real-world performance
+- **Code Signing**: Sign Electron applications for distribution (Windows/macOS)
 
 ## 🔄 Contributing Guidelines
 

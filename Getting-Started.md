@@ -74,6 +74,11 @@ npm run format    # Prettier formatting
 
 # Build for production
 npm run build     # If build script is available
+
+# Electron Desktop App
+npm run electron  # Run in development mode
+npm run package   # Create distribution package
+npm run make      # Create installers
 ```
 
 ### Project Structure
@@ -120,6 +125,36 @@ public/
 - **Firefox**: Full support
 - **Safari**: WebGL support required
 - **Edge**: Modern Edge with Chromium engine
+
+## 📱 Electron Desktop Application
+
+This project can be packaged as a desktop application using Electron.
+
+### Running Electron App
+```bash
+npm run electron
+```
+Runs the Electron app directly in development mode.
+
+### Creating Distribution Package
+```bash
+npm run package
+```
+Creates a distributable application for the current platform:
+- Windows: `.exe` file
+- macOS: `.app` file  
+- Linux: executable file
+
+### Creating Installers
+```bash
+npm run make
+```
+Creates platform-specific installers:
+- Windows: `.exe` installer
+- macOS: `.dmg` file
+- Linux: `.deb`, `.rpm` packages
+
+Generated packages will be available in the `out/` directory.
 
 ## 🔍 Development Tips
 
